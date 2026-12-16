@@ -1,0 +1,274 @@
+.cardHolder{container-type:inline-size;width:100%;min-width:0}
+.project{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:start;font-size:16px;color:var(--ink)}
+.landscape{background:center 48%/cover url(range.webp);height:clamp(72px,30cqi,138px)}
+.scenery1{filter:hue-rotate(92deg) saturate(.6)}
+.scenery2{filter:grayscale(1)}
+.projectInfo{padding:var(--space);min-width:0}
+.projectInfo strong{display:block;font-size:18px;letter-spacing:-.04em;line-height:1.23;overflow-wrap:anywhere}
+.projectStats,.faces{display:flex;align-items:center}
+.projectStats{justify-content:space-between;gap:8px;margin:12px 0;flex-wrap:wrap;color:var(--sub);font-size:13px}
+.avatar{width:24px;height:24px;display:inline-grid;place-items:center;border-radius:100%;font-size:10px;letter-spacing:-.025em;font-weight:600;flex:none;color:#422f5a;background:#ddd6fc}
+.face1{background:#ffceab;color:#753f1c}.face2{background:#b2e3d6;color:#225342}.face3{background:#ffbcc8;color:#7a2340}
+.faces .avatar{box-shadow:0 0 0 2px var(--paper)}
+.faces .avatar+.avatar{margin-inline-start:-5px}
+.progress,.progress i,.bars i{height:5px;display:block;border-radius:9px;background:var(--muted)}
+.progress i{background:var(--accent)}
+@container (width < 230px){
+ .project .landscape{height:55px}.project .projectInfo strong{font-size:16px}.projectStats{align-items:start;flex-direction:column}
+}
+@container (width >= 420px){
+ .project:not(.plain){display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center}
+ .project .landscape{height:100%;min-height:110px}
+}
+@container (width >= 640px){
+ .project:not(.plain){grid-template-columns:24% minmax(0,1fr)}
+ .projectInfo{display:grid;grid-template-columns:1fr 40%;gap:10px 20px;align-items:center}
+ .projectInfo strong{grid-row:span 2;font-size:22px}.projectStats{margin:0}
+}
+.productName{display:inline-flex;align-items:center;gap:7px;font-size:17px;font-weight:650;letter-spacing:-.05em}
+.productName svg{color:var(--accent);stroke-width:2.2}
+.summit{width:100%;container:summit / inline-size;min-width:0;text-align:start;--spacing:var(--space);color:var(--ink)}
+.shell{position:relative;display:flex;align-items:stretch;overflow:clip;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);min-height:540px;font-size:14px}
+.shell aside,.editor{display:flex;flex-direction:column;padding:12px;gap:4px;background:var(--paper);width:186px;flex:none}
+.shell aside{background:color-mix(in srgb,var(--muted),var(--paper) 40%);border-inline-end:1px solid var(--line)}
+.shell aside button{justify-content:start;padding:7px 9px;gap:8px;line-height:1.2;min-height:36px;white-space:nowrap;border-radius:calc(var(--radius)*.6)}
+.shell aside>.line{margin:4px 0 16px 8px;min-height:36px;gap:4px}
+.shell aside button.icon{display:none;justify-content:center}.shell aside .eyebrow{margin:22px 9px 6px;font-size:11px}
+.shell aside [aria-pressed=true],.shell aside button:hover,.task:hover,.bars button:hover,.bars [aria-pressed=true]{background:color-mix(in srgb,var(--line),transparent 35%)}
+.tagColor{width:10px;height:10px;border-radius:3px;display:inline-block;background:#6672dd}.c1{background:#ea8463}.c2{background:#26a27c}
+.sContent{flex:1;min-width:0}
+.sHead{display:flex;align-items:center;gap:10px;padding:14px var(--space);border-bottom:1px solid var(--line)}
+.sTitle{font-size:18px;line-height:1.1;letter-spacing:-.04em}
+.sHead .primary{margin-left:auto;white-space:nowrap;flex:none;min-height:34px;padding:6px 12px}
+.sPage,.editor,.editor .taskFields{scrollbar-gutter:stable}
+.sPage{padding:var(--space);max-height:640px;overflow:auto;scrollbar-width:thin}
+.sTools{display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1fr) auto auto auto}
+.sTools label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding-inline:10px;border-radius:8px;color:var(--sub);min-width:0}
+.sTools input{outline:none;border:0;padding-inline:0;width:100%;color:var(--ink)}
+/* Use the field edge itself for focus, including the search icon and select arrow. */
+.summit{--field-focus:color-mix(in srgb,var(--sub) 86%,var(--paper))}
+.sTools label:focus-within,.sTools select:focus,.editor .field :is(input,select):focus{
+ outline:2px solid var(--field-focus);outline-offset:-1px
+}
+.editor button:focus-visible{outline:2px solid var(--field-focus);outline-offset:2px}
+@media(forced-colors:active){.summit{--field-focus:Highlight}}
+.sTools input[type=search]{min-height:38px}
+.sTools .selectBox select{min-height:40px}
+.sHead .icon,.editor .icon{border-radius:8px}
+.sHead .icon:hover,.editor .icon:hover{background:var(--muted)}
+.sHead .icon svg{width:20px;height:20px}
+.bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.bars button{display:block;background:var(--bg);padding:10px;border:1px solid var(--line);text-align:start}
+.bars span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:13px;margin-bottom:9px}
+.bars button>i{background:var(--line)}
+.bars .fill0{background:#9a9ba3}.bars .fill1{background:var(--accent)}.bars .fill2{background:#8d70de}.bars .fill3{background:#29a27e}
+.bars [aria-pressed=true]{border-color:var(--ink)}
+/* Leave room outside the sticky surface for the first control's focus ring. */
+.pills{padding-top:8px}
+.pills:not(:empty){padding-bottom:18px}
+.pills button,.chip{background:var(--muted);display:inline-flex;align-items:center;gap:6px;min-height:28px;border-radius:99px;padding:4px 10px;font-size:13px}
+.pills button{animation:chip var(--dur) var(--ease)}
+.pills [data-do=clear]{background:none;color:var(--sub)}
+@keyframes chip{from{opacity:0;transform:scale(.96) translateY(3px)}}
+.dataTitle{font-size:13px;font-weight:600;color:var(--sub);margin:15px 0 8px}
+.task{display:flex;width:100%;border-radius:0;align-items:center;gap:12px;text-align:start;border-top:1px solid var(--line);padding:calc(var(--spacing)*.68) 4px;font-size:14px}
+.task strong{flex:1;font-weight:500;overflow-wrap:anywhere}
+.task .meta{letter-spacing:0}
+.taskStatus,.priority{width:84px;color:var(--sub);font-size:13px}.priority{width:57px}
+.status{display:inline-grid;width:14px;height:14px;flex:none;place-items:center;border-radius:50%;border:1.6px solid #93949b}
+.status.s1{border-color:var(--accent);background:linear-gradient(90deg,var(--accent) 50%,transparent 50%)}
+.status.s2{background:#8e76da;border-color:#8e76da}
+.status.s3{background:#28a17c;border-color:#28a17c}
+.s2:before,.s3:before{content:"";width:6px;border-bottom:1.6px solid #fff}.s3:before{height:3px;border-left:1.6px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.empty{padding:26px 0;text-align:center}.empty button{text-decoration:underline}
+.projectList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:16px;padding:4px 3px 26px}
+.projectList button{display:block;align-self:start;width:100%;min-width:0}
+.scrim{inset:0;position:absolute;background:#14151b33;border-radius:0;z-index:3}
+.editor{
+ position:relative;inset:auto;background:var(--paper);color:var(--ink);font:inherit;
+ width:272px;max-width:100%;height:auto;margin:0;padding:var(--space);border:0;border-inline-start:1px solid var(--line);
+ animation:slide var(--dur) var(--ease);z-index:5;overflow:auto
+}
+.editor:not([open]){display:none}
+.editor>.line{flex:none}
+.editor form{display:flex;flex-direction:column;min-height:0;margin-top:8px}
+.taskFields{display:grid;gap:14px}
+.taskActions{display:flex;align-items:center;gap:8px;padding-top:18px;flex:none}
+.taskActions .primary{flex:1}
+.editor .field input,.editor .field select{width:100%;min-height:40px}
+.editor .field input{line-height:1.4}
+.editor .field{gap:5px}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}}
+[data-nav=closed] aside{display:none}
+.sContent{container:content / inline-size}
+@container summit (width < 970px){
+ .editor{position:absolute;scrollbar-gutter:auto;overflow:hidden;inset:0 0 0 auto;box-shadow:var(--shadow);width:min(92%,304px);max-height:100%}
+ .editor .taskFields{overflow:auto;scrollbar-width:thin;margin:-6px;padding:6px;overscroll-behavior:contain}
+}
+@container summit (550px <= width < 970px){
+ .editor{height:100%}
+}
+@container summit (width < 765px){
+ .shell aside button.icon{display:inline-flex}
+ .summit:not([data-nav=open]) aside{display:none}
+ [data-nav=open] aside{display:flex;position:absolute;inset:0 auto 0 0;z-index:4;box-shadow:var(--shadow);animation:navSlide var(--dur) var(--ease)}
+}
+@container content (width < 590px){
+ .sTools{grid-template-columns:1.08fr .94fr 1.08fr}
+ .sTools label{grid-column:1/-1}
+ .taskStatus,.priority{display:none}.bars{grid-template-columns:1fr 1fr}
+ .task{gap:8px}.sHead{gap:6px}.sHead .primary{padding:7px}
+}
+@container content (width < 426px){
+ .sTools{grid-template-columns:1fr 1.08fr}
+ .sTools label{grid-column:auto}
+}
+@container content (width < 390px){
+ .sPage,.sHead{padding:10px}.sTitle{font-size:16px}.task .meta{display:none}.sHead .primary svg{display:none}
+ .sHead .primary{font-size:14px}
+ .sHead .primary,.sHead .icon,.sTools .selectBox select{min-height:42px}
+ .sTools input[type=search]{min-height:40px;font-size:16px}
+}
+
+@container (350px <= width < 420px){
+ .projectInfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+ .projectStats{display:contents}
+ .projectStats .faces{grid-column:2;grid-row:1;justify-content:end}
+ .projectStats>span{grid-column:2;grid-row:2}
+ .projectInfo .progress{grid-row:2;grid-column:1}
+}
+.scenery1{filter:none;background:repeating-radial-gradient(ellipse 84% 185% at 84% 0%,transparent 0 4%,#f7d4b1 4.1% 4.85%,transparent 5% 8%),linear-gradient(130deg,#fcd8ac 3%,#fa582d 48%,#7e1d3b 100%)}
+.scenery2{filter:none;background:linear-gradient(60deg,#002c32 0 14%,transparent 14.2%),linear-gradient(-55deg,#003c3f 0 29%,transparent 29.3%),linear-gradient(48deg,#095753 0 36%,transparent 36.3%),linear-gradient(-48deg,#358876 0 51%,transparent 51.3%),linear-gradient(53deg,#79b098 0 59%,transparent 59.3%),#d5e3b6}
+.workload{padding:6px 2px 0}
+.workload h3{font-size:17px}
+.legend{display:flex;gap:6px 17px;color:var(--sub);font-size:13px;margin:10px 0;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:2px}
+.workload .fill0{background:#9a9ba3}.workload .fill1{background:var(--accent)}.workload .fill2{background:#8d70de}.workload .fill3{background:#29a27e}
+.workload button{display:grid;width:100%;grid-template-columns:auto 95px 1fr 30px auto;gap:10px;padding:8px 4px;text-align:start;transition:background var(--dur)}
+.workload button:hover,.workload button:focus-visible{background:var(--muted)}
+.workload button:active{transform:scale(.99)}
+.workload button svg{color:var(--sub)}
+.count{text-align:end;font:13px var(--mono)}
+.stackBar{display:flex;border-radius:4px;overflow:hidden;height:13px;background:var(--muted)}
+.stackBar i+i{border-inline-start:2px solid var(--paper)}
+@container content (width < 490px){
+ .workload button{grid-template-columns:auto 77px 1fr 16px auto;gap:6px;font-size:13px}
+ .legend{font-size:12px;gap:8px}
+ .stackBar{height:10px}
+}
+.legend b{font:13px var(--mono);color:var(--ink);min-width:2ch}
+.workload .line{min-height:25px}
+@container content (width < 355px){.workload .line{display:grid;gap:5px}.legend{display:grid;grid-template-columns:1fr 1fr}}
+.summit .fill1{background:#ed6b37}
+.summit .status.s1{border-color:#ed6b37;background:linear-gradient(90deg,#ed6b37 50%,transparent 50%)}
+
+@keyframes navSlide{from{opacity:0;transform:translateX(-18px)}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+@container summit (width < 550px){
+ .editor{
+  inset:auto 0 0;width:100%;max-height:96%;border:0;border-radius:20px 20px 0 0;
+  padding:12px 16px 16px;overflow:hidden;animation:sheetUp 260ms var(--ease)
+ }
+ .editor>.line{font-size:17px;letter-spacing:-.035em}
+ .editor .taskFields{gap:11px}
+ .editor .field{font-size:13px}
+ .editor .field input,.editor .field select{font-size:16px;min-height:44px}
+ .editor .taskActions>*{min-height:44px}
+ .editor .icon{width:40px;height:40px}
+ .editor form{margin-top:4px}
+ .editor .taskActions{padding-top:16px}
+ .editor .taskActions .primary{padding-inline:6px}
+ .editor .taskActions .sub{padding-inline:10px}
+}
+.editor:modal{
+ position:fixed;inset:auto 0 var(--keyboard,0px);width:100%;max-width:100%;height:auto;
+ max-height:calc(var(--available,100dvh) - 16px);margin:0;border:none;
+ border-radius:22px 22px 0 0;overflow:hidden;
+ padding:12px 20px max(18px,env(safe-area-inset-bottom));
+ animation:sheetUp 260ms var(--ease);box-shadow:0 -8px 40px #0002
+}
+.editor:modal::backdrop{background:#10121859;animation:dim 180ms ease-out}
+.editor:modal>.line{font-size:19px;letter-spacing:-.035em}
+.editor:modal .taskFields{overflow:auto;overscroll-behavior:contain;margin:-6px;padding:6px;gap:13px}
+.editor:modal .field input,.editor:modal .field select{font-size:16px;min-height:44px}
+.editor:modal .taskActions>*{min-height:46px;font-size:16px}
+.editor:modal .icon{width:42px;height:42px;background:var(--muted);border-radius:50%}
+.editor:modal .taskActions{padding-top:16px}
+.editor:modal .field{font-size:14px}
+.editor:modal .taskActions .sub{flex:.58}
+@media (max-width:700px){
+ .sTools input[type=search]{font-size:16px}
+ .sTools .selectBox select{font-size:16px;padding-inline:9px 29px}
+ .sTools .selectBox>svg{right:8px;width:15px}
+}
+@container content (width < 315px){
+ .sTools{gap:6px}
+ .sTools .selectBox select{padding-inline:8px 27px;font-size:14px}
+ .sTools .selectBox>svg{right:7px;width:14px}
+ .sTools label{padding-inline:7px;gap:4px}
+ .sHead .primary{padding-inline:8px}
+ .bars button{padding:8px}
+}
+@container content (width < 260px){
+ .sTools{grid-template-columns:1fr}
+ .sTools .selectBox select{font-size:16px}
+ .sHead .primary{padding-inline:6px}
+}
+
+/* Keep the same insets for loaded rows and their placeholders. */
+.taskList .task{
+ padding-inline:16px;min-height:44px;
+ padding-block:max(10px,calc(var(--space)*.68))
+}
+.taskList .task :is(.meta,.taskStatus,.priority){flex:none;white-space:nowrap}
+@container content (width < 590px){
+ .taskList .task{padding-inline:12px}
+}
+
+/* Selection paints in the list gutter without shifting the columns. */
+.summit button.task{
+ position:relative;border-radius:7px;border-top-color:transparent;
+ transition:background-color 100ms ease-out
+}
+.summit button.task:active{transform:none}
+.summit button.task[aria-current=true]{
+ background:color-mix(in srgb,var(--accent) 10%,var(--paper))
+}
+/* Straight separators fade at both edges of a rounded highlight. */
+.summit button.task::before{
+ content:"";position:absolute;inset-inline:0;top:-1px;height:1px;
+ background:var(--line);pointer-events:none;transition:opacity 100ms ease-out
+}
+.summit button.task:is(:hover,[aria-current=true])::before,
+.summit button.task:is(:hover,[aria-current=true]) + .task::before{opacity:0}
+.taskMarker{
+ position:absolute;inset-inline-start:-8px;top:calc(50% - 12px);
+ width:3px;height:24px;border-radius:3px;background:var(--accent);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference){
+ .taskMarker.gliding{animation:moveTaskMarker clamp(150ms,var(--dur),240ms) var(--ease)}
+}
+@keyframes moveTaskMarker{from{transform:translateY(var(--travel))}to{transform:translateY(0)}}
+@media(forced-colors:active){.summit .task[aria-current]{outline:2px solid Highlight;outline-offset:-2px}}
+
+/* Keep the toolbar inside the task scrollport. Its measured height includes
+   any extra rows of controls at narrower container widths. */
+.sPage.hasTools{
+ --edge:var(--space);
+ padding-top:0;scroll-padding-block-start:calc(var(--toolbar-height,72px) + 6px);
+ scroll-padding-block-end:6px
+}
+.taskToolbar{
+ position:sticky;top:0;z-index:2;background:var(--paper);
+ margin-inline:calc(-1 * var(--edge));padding:var(--edge) var(--edge) 10px;
+ transition:box-shadow 140ms var(--ease)
+}
+.sPage.scrolled .taskToolbar{
+ box-shadow:0 1px 0 var(--line),0 6px 10px -8px #0003
+}
+.summit.unpinned .taskToolbar{position:relative;box-shadow:none}
+.summit.unpinned .sPage{scroll-padding-block-start:6px}
+@container content (width < 390px){.sPage.hasTools{--edge:10px}}
+.sPage .task:focus-visible{outline-offset:-2px}

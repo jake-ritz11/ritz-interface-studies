@@ -1,0 +1,307 @@
+.pageIntro{padding:52px 0 30px}
+.pageIntro h1{font-size:clamp(39px,4.35vw,60px);margin-top:14px;max-width:950px}
+.pageIntro .lead{max-width:750px}
+.pageIntro .eyebrow{display:flex;align-items:center;gap:14px}
+.pageIntro .eyebrow a{border-bottom:1px solid var(--sub)}
+.minor{font-size:14px;color:var(--sub)}
+.labbar,.controlrow{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:18px 0}
+.labbar .range{max-width:370px}
+.controlrow{flex-wrap:wrap;gap:24px}
+.controlrow .range{max-width:485px}
+.lab>.minor{margin-top:12px}
+.stage{border-radius:var(--radius);background-color:var(--stage);border:1px solid var(--line);position:relative}
+.cardStage{display:grid;align-items:center;min-height:384px;padding:28px 0 50px}
+.readout{position:absolute;bottom:16px;text-align:center;width:100%;left:0}
+.resizeBox{position:relative;width:100%;min-width:0}
+.resizable{margin:auto;position:relative}
+.grip{touch-action:none;position:absolute;cursor:ew-resize;top:calc(50% - 34px);height:68px;right:-18px;width:32px;z-index:6}
+.grip:before{width:14px;height:42px;top:calc(50% - 21px);left:12px}
+.grip:hover:before{outline:2px solid var(--accent)}
+.cardSurface:before,.cardSurface:after{content:"";position:absolute;inset:-24px auto -24px -4px;border-left:1px dashed var(--sub);opacity:.5}
+.cardSurface:after{left:auto;right:-4px}
+.cardHost.outline :is(.project,.landscape,.projectInfo,.projectStats,.projectInfo strong,.progress){outline:1px dashed #ff4817;outline-offset:-1px;background-color:#ff744125}
+/* Keep the people on the trailing edge and the count at the start as in the gallery. */
+.cardHost .projectStats{flex-direction:row-reverse}
+.cardHost .faces{width:fit-content}
+.cardHost .projectInfo strong{width:fit-content}
+.cardHost .projectStats>span{width:fit-content}
+@container (width < 230px){
+ .cardHost .projectStats{flex-direction:column;align-items:start}
+ .cardHost .faces{align-self:end}
+}
+@container (350px <= width < 420px){
+ .cardHost .projectInfo{grid-template-columns:42% minmax(0,1fr)}
+ .cardHost .projectInfo strong{grid-area:1/1/2/3;max-width:calc(100% - 82px)}
+ .cardHost .faces{grid-area:1/2;justify-self:end}
+ .cardHost .projectStats>span{grid-area:2/1}
+ .cardHost .projectInfo .progress{grid-area:2/2}
+}
+@container (width >= 640px){
+ .cardHost .projectInfo strong{grid-area:1/1}
+ .cardHost .faces{grid-area:1/2;justify-self:end}
+ .cardHost .projectStats{display:contents}
+ .cardHost .projectStats>span{grid-area:2/1}
+ .cardHost .projectInfo .progress{grid-area:2/2}
+}
+/* Translated and unbroken names get the full first row. */
+@container (350px <= width < 420px) or (width >= 640px){
+ .cardHost.extended .projectInfo{grid-template-columns:1fr auto}
+ .cardHost.extended .projectInfo strong{grid-area:1/1/2/3}
+ .cardHost.extended .faces{grid-area:2/2}
+ .cardHost.extended .projectInfo .progress{grid-area:3/1/4/3}
+}
+.cardHost.extended .projectInfo strong{max-width:min(100%,26ch)}
+.cardHost strong[data-measure]{position:relative}
+.cardHost strong[data-measure]:before{content:attr(data-measure);visibility:hidden}
+.cardHost .flowTitle{position:absolute;top:0;left:0;width:100%;height:100%;transform-origin:0 0;overflow:clip}
+.switching .flowTitle{transition:transform var(--resize),width var(--resize),height var(--resize)}
+/* The real card always stays in its final container layout. This background
+   and its guides resize independently, so text never follows a moving parent. */
+.cardStage{overflow-anchor:none;--resize:360ms cubic-bezier(.28,.08,.22,1)}
+.cardStage .resizable{isolation:isolate}
+.cardHost .project{overflow:visible;background:transparent;box-shadow:none}
+.cardHost .project .landscape{background-image:none}
+.cardStage .cardHost{pointer-events:none}
+.cardStage .projectInfo{pointer-events:auto}
+.cardSurface[dir=rtl] .grip{direction:ltr}
+.cardHost .projectInfo strong{font-size:18px}
+.cardHost :is(strong,.faces,.projectStats>span,.progress){transform-origin:0 0}
+.cardStage .switching .cardHost :is(strong,.faces,.projectStats>span,.progress){transition:transform var(--resize)}
+.cardSurface{
+ position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;z-index:-1;
+ border-radius:calc(var(--radius) * var(--zoom));background:var(--paper);
+ box-shadow:var(--shadow)
+}
+.cardSurface .grip{pointer-events:auto}
+/* One mountain image, cropped by a rounded rectangle as the text moves. */
+@property --banner{syntax:"<length>";inherits:false;initial-value:0px}
+@property --panorama{syntax:"<length>";inherits:false;initial-value:0px}
+@property --rail{syntax:"<length>";inherits:false;initial-value:0px}
+@property --portrait{syntax:"<length>";inherits:false;initial-value:0px}
+@property --side{syntax:"<number>";inherits:false;initial-value:0}
+.cardPhoto{
+ --top:calc(1 - var(--side));
+ --slice:calc(var(--panorama) * var(--top) * var(--top));
+ position:absolute;inset-block-start:0;inset-inline-start:0;
+ max-width:100%;max-height:100%;
+ width:calc(var(--rail) + var(--slice));
+ height:calc(var(--banner) + var(--portrait) * var(--side) * var(--side));
+ background:center 48% / cover no-repeat url(range.webp);
+ background-position-x:calc(50% - (var(--panorama) - var(--slice)) * .23);
+ border-start-start-radius:inherit;
+ border-start-end-radius:calc(var(--radius) * var(--zoom) * var(--top));
+ border-end-start-radius:calc(var(--radius) * var(--zoom) * var(--side));
+ border-end-end-radius:calc(110px * var(--top) * var(--side))
+}
+@property --card-carry{syntax:"<number>";inherits:true;initial-value:0}
+@keyframes cardReflow{from{--card-carry:1}to{--card-carry:0}}
+.cardStage .tracking{--resize:200ms cubic-bezier(.22,.8,.25,1)}
+.switching .cardSurface{animation:cardReflow var(--resize)}
+.shellStage{padding:20px 12px;background:var(--muted)}
+.endnote{margin-top:16px}
+.resetBox,.answer{background:var(--muted);border-radius:12px;padding:20px;margin-top:15px}
+.resetBox p{margin-bottom:12px}
+.story{max-width:700px;margin:56px auto 70px}
+.story p,.about p{font-size:18px;line-height:1.7;margin:16px 0 22px}
+.story h3{margin-top:34px}
+.story code:not(pre code),.about code{font: .88em var(--mono);color:var(--ink);background:var(--muted);padding:.1em .2em;border-radius:4px;overflow-wrap:anywhere}
+details.code{border-block:1px solid var(--line);margin:32px 0}
+summary{padding:14px 0;font-weight:550;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between}
+summary:after{content:'+';font-size:20px;font-weight:400}details[open] summary:after{content:'−'}
+details.code div{padding-bottom:20px}
+pre{background:#1d1d1c;color:#f8f6ef;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;font:14px/1.6 var(--mono);margin-top:12px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:24px;font-size:19px;font-weight:600;letter-spacing:-.04em}
+.next:hover,.textlink:hover{color:var(--hot)}
+.motionGrid,.compare{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:28px}
+.graphPanel,.tracks,.savePanel,.miniCanvas{padding:20px;border-radius:calc(var(--radius)*.86);background:var(--paper);box-shadow:var(--shadow)}
+.graphPanel,.tracks{min-width:0}
+.graphPanel{container:graph / inline-size}
+.plot{width:100%;overflow:visible;margin:12px 0;fill:none}
+.axis path{stroke:var(--line);stroke-width:1}
+.axis text{font:12px var(--mono);fill:var(--sub)}
+.trace{stroke:var(--hot);stroke-width:3}
+.refLine,.marker{stroke:var(--sub);stroke-dasharray:4 5}
+.handles path{stroke:var(--ink)}
+.handles circle{stroke:var(--ink);stroke-width:1.7;fill:var(--paper);cursor:grab;touch-action:none}
+.handles circle:active{cursor:grabbing;fill:var(--hot)}
+.handles .hit,.handles .hit:active{fill:transparent;stroke:none}
+@container graph (width < 390px){
+ .axis text{font-size:16px}
+ .handles .hit{r:19px}
+}
+@container graph (width < 295px){
+ .axis text{font-size:19px}
+ .handles .hit{r:23px}
+ .handles circle:not(.hit){r:10px;stroke-width:2.4}
+ .readCurve{font-size:11px;overflow-wrap:anywhere}
+}
+.point{fill:var(--hot);stroke:var(--paper);stroke-width:2;pointer-events:none}
+.readCurve{font:14px var(--mono);text-align:center}
+.tracks{padding:32px 13%;display:flex;flex-direction:column;justify-content:center}
+.trackLabels{font-variant-numeric:tabular-nums;display:flex;justify-content:space-between;font-size:14px;font-weight:550}
+.trackLabels output{font:14px var(--mono)}
+.track{height:3px;background:var(--line);margin:21px 0 38px;position:relative}
+@keyframes travel{from{transform:translateX(0)}to{transform:translateX(100%)}}
+.track b{
+ position:absolute;inset:0;
+ animation:travel var(--length) linear var(--offset) both paused;
+ transform:translateX(var(--position))
+}
+.track b::after{content:"";position:absolute;top:-9px;left:-10.5px;background:var(--ink);border-radius:50%;height:21px;width:21px}
+.tuned b{animation-timing-function:var(--curve)}
+.tuned b::after{background:var(--hot)}
+.tracks label+label{margin-top:12px}
+.handlesBox{border-bottom:1px solid var(--line)}.handlesBox .range{min-width:125px}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr));padding:34px;gap:28px;text-align:center}
+.compare .eyebrow{margin:0 auto 18px}
+.savePanel{max-width:320px;margin:auto;text-align:left;padding:24px}
+.savePanel h3{margin:12px 0 20px}
+.savePanel button{width:100%}
+.savePanel button[aria-disabled=true]{cursor:default;opacity:1;transform:none}
+.savePanel button[aria-disabled=true]:hover{opacity:1}
+.labbar .run,.labbar .submit{min-width:102px}
+.labbar .run{min-width:112px}
+.savePanel.complete button{background:#146853;color:white}
+.savePanel p{font-size:14px;line-height:1.4;margin-top:10px;min-height:2.8em}
+.savePanel.error p{color:#b6361d}
+.dark .savePanel.error p{color:#ff926d}
+.timeline{margin:24px auto}.timeline output,.lane{font:14px var(--mono)}
+.lane{display:grid;grid-template-columns:20px 1fr 78px;align-items:center;gap:16px;margin:16px 0}
+.lane div{height:12px;border-radius:50px;background:var(--muted)}
+.lane i{height:100%;display:block;background:var(--ink);border-radius:inherit}
+.lane+.lane i{background:var(--hot)}
+.lane b{text-align:end;font-weight:400}
+.miniCanvas{height:300px;position:relative;isolation:isolate;overflow:hidden;text-align:left}
+.panels{--speed:350ms;--delay:440ms}
+.trigger{position:relative;z-index:2}
+.drawerBox{position:absolute;right:0;top:0;background:var(--paper);box-shadow:var(--shadow);transform-origin:top right}
+.drawer .trigger svg{transform:scaleX(-1)}
+.drawer .trigger{min-width:135px}
+.drawerBox{display:grid;align-content:start;gap:20px;width:76%;height:100%;padding:84px 22px 22px;transform:translateX(104%);visibility:hidden}
+.sceneTask{display:flex;gap:10px;align-items:center;margin:28px 0;font-size:14px}
+.drawer .miniCanvas{background:var(--bg)}
+.sceneTask{transition:opacity 120ms var(--ease)}
+.on .sceneTask{opacity:.12}
+.drawerBox b{font-size:15px}
+.on .drawerBox{transform:translateX(0);visibility:visible}
+.first.on .drawerBox{animation:enterPanel var(--speed) var(--ease)}
+.first.closing .drawerBox{animation:exitPanel var(--speed) var(--ease)}
+@keyframes enterPanel{from{transform:translateX(104%);visibility:visible}to{transform:translateX(0);visibility:visible}}
+@keyframes exitPanel{from{transform:translateX(0);visibility:visible}to{transform:translateX(104%);visibility:visible}}
+.second .drawerBox{transition:transform var(--speed) var(--ease),visibility var(--speed)}
+.pop[data-kind=Actions] .selectBox,.pop[data-kind=Status] :is(.trigger,.popBox,output){display:none}
+.pop :is(.trigger,.selectBox){position:absolute;top:18px;left:18px}
+.pop .selectBox{width:min(186px,100% - 36px)}
+.popBox{display:grid;gap:2px;position:absolute;padding:6px;top:64px;left:18px;width:min(180px,100% - 36px);z-index:3}
+.popBox button{justify-content:start;padding:0 8px}
+.popBox button:hover,.format button:hover,.format [aria-pressed=true]{background:var(--muted)}
+.fromBottom :is(.trigger,.selectBox){bottom:18px;top:auto}.fromBottom .popBox{top:auto;bottom:64px}
+.fromRight :is(.trigger,.selectBox,.popBox){left:auto;right:18px}
+.pop{--originX:0%;--originY:0%;--menu-speed:220ms;--menu-scale:.84}
+.fromBottom{--originY:100%}.fromRight{--originX:100%}
+.pop .first{--originX:50%;--originY:50%}
+.pop .pickMenu{position:absolute;left:0;top:calc(100% + 6px);width:100%}
+.fromBottom .pickMenu{top:auto;bottom:calc(100% + 6px)}
+.pop[data-kind=Status] .miniCanvas{min-height:280px}
+.pop output{pointer-events:none;position:absolute;bottom:22px;font-size:14px;color:var(--sub)}
+.fromBottom output{top:22px;bottom:auto}
+.tips .miniCanvas{display:grid;align-content:center;justify-items:center;gap:28px}
+.format{display:flex;gap:3px;padding:6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 6px #0001}
+.format button{position:relative}
+.format button:after{content:attr(aria-label);position:absolute;bottom:120%;color:var(--bg);background:var(--ink);padding:5px 9px;white-space:nowrap;border-radius:7px;opacity:0;pointer-events:none;transform:translateY(3px) scale(.96);transform-origin:bottom;font-size:13px;transition:transform 125ms var(--ease),opacity 125ms var(--ease)}
+.format button.showTip:after{opacity:1;transform:none}
+.second .format button.instant:after{transition:none}
+@media(max-width:370px){
+ .format{padding:4px;gap:2px}
+ .format .icon{width:32px}
+ .format button:first-child:after{left:-2px}
+ .format button:last-child:after{right:-2px}
+ .miniCanvas .drawerBox{width:85%;padding-inline:14px}
+}
+.exampleText{width:90%;text-align:left}
+.bold{font-weight:bold}.italic{font-style:italic}.underline{text-decoration:underline}.align{text-align:center}.link{color:var(--hot)}
+@media(max-width:850px){
+ .motionGrid,.compare{padding:16px;gap:14px}
+ .motionGrid{grid-template-columns:1fr 1fr}
+ .compare>.mini .miniCanvas{padding:14px}
+}
+@media(max-width:700px){
+ .pageIntro{padding:30px 0 20px}.story{margin:36px auto}.story p{font-size:17px}
+ .labbar{margin:10px 0 14px;gap:12px}.labbar .range{max-width:none;flex-basis:100%}
+ .labbar .choices{max-width:100%}.choices button{font-size:13px;padding:5px 8px}
+ .controlrow{gap:12px}.controlrow .range{flex-basis:100%}
+ .shellStage{padding:8px 0}.motionGrid,.compare{grid-template-columns:1fr;gap:18px;padding:12px}
+ .miniCanvas{height:208px}.pop .miniCanvas{height:248px}.tips .miniCanvas{height:170px;padding:8px}
+ .compare .eyebrow{margin-bottom:8px}.savePanel{padding:16px}.savePanel p{min-height:2.8em}.savePanel h3{margin:10px 0 14px}
+ .track{margin:16px 0 24px}.tracks{padding:24px 13%}
+ .graphPanel{padding:12px}.readCurve{font-size:12px}
+ .plot{margin:6px 0}.drawerBox{padding-top:65px;gap:12px}
+ .labbar .run{width:100%}.cardStage{min-height:360px}
+ .endnote{margin-bottom:16px}.handlesBox .range{flex-basis:40%}
+}
+
+
+.systemGrid{display:grid;grid-template-columns:minmax(230px,.4fr) 1fr;gap:32px}
+.tokenTools{display:grid;gap:24px;align-content:start;padding:20px 0}
+.tokenTools .colors{gap:14px;margin-top:8px}
+.colors button{border-radius:50%;height:26px;min-height:26px;width:26px;background:var(--sw)}
+.colors button[aria-pressed=true]{outline:2px solid var(--sw);outline-offset:3px}
+.tokenPreview{padding:32px;min-width:0;container-type:inline-size}
+.tokenPreview .eyebrow{margin-bottom:14px}
+.tokenPreview .cardHolder+.eyebrow{margin-top:30px}
+.tokenPreview .mockList{padding:6px;container:content / inline-size;--spacing:var(--space)}
+.tokenPreview .task:first-child{border-top-color:transparent}
+.tokenPreview details:not([open]) .hideInspector,.tokenPreview details[open] .showInspector{display:none}
+.tokenPreview details{border-top:1px solid var(--line);padding-inline:16px}
+@container content (width < 590px){.tokenPreview details{padding-inline:12px}}
+.tokenPreview summary{font-size:14px;min-height:46px;padding:9px 0}
+.tokenPreview summary:after{width:24px;text-align:center}
+.tokenPreview details[open] p{font-size:14px;animation:slide var(--dur) var(--ease);padding:0 0 14px}
+.links{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}
+.links a{border-bottom:1px solid var(--sub)}
+.about{max-width:665px}
+.about h2{font-size:28px;margin-top:38px}
+.aboutIntro{border-bottom:1px solid var(--line)}
+@container (width < 545px){.mockList .task .priority,.mockList .taskStatus{display:none}}
+@container (width < 325px){.mockList .task .meta{display:none}}
+@media(max-width:700px){.systemGrid{grid-template-columns:1fr;gap:12px}.tokenPreview{padding:18px}.tokenTools{gap:16px}.aboutIntro h1{font-size:8vw}}
+
+.lane div{position:relative;height:6px}
+.lane em{position:absolute;border-radius:100%;background:var(--ink);width:14px;height:14px;top:-4px;right:-6px;box-shadow:0 0 0 3px var(--bg)}
+.lane+.lane em{left:-6px;right:auto;background:var(--hot)}
+.lane+.lane .revert{background:var(--bg);border:2px solid var(--hot)}
+.lane+.lane .revert:before{content:"";position:absolute;inset:4px -1px auto;height:2px;transform:rotate(-45deg);background:var(--hot)}
+.lane b{white-space:nowrap}
+@media(max-width:540px){.timeline .line b{font-size:14px}.timeline output,.lane{font-size:12px}.lane{grid-template-columns:10px 1fr 61px}}
+
+
+/* Give the card labels and their controls independent alignment tracks. */
+.cardControls{
+ --control-height:40px;display:grid;align-items:end;
+ grid-template-columns:minmax(148px,485px) 186px max-content;
+ column-gap:clamp(22px,4vw,56px)
+}
+.cardControls :is(.field,.range){grid-template-rows:auto var(--control-height);align-items:center;gap:6px}
+.cardControls .range span{align-items:center}
+.cardControls .field>span{font-weight:550}
+.cardControls .tick{min-height:var(--control-height);gap:8px}
+.cardControls .tick input{margin:0}
+.cardControls .selectBox{width:100%}
+@media(pointer:coarse),(max-width:700px){.cardControls{--control-height:44px}}
+@media(max-width:700px){
+ .cardControls{grid-template-columns:minmax(0,1fr) max-content;gap:10px 20px}
+ .cardControls .range{grid-column:1/-1;max-width:none;grid-template-rows:auto 30px}
+}
+@media(max-width:380px){.cardControls{column-gap:10px}.cardControls .tick{gap:5px}}
+
+.stickyBar .row{gap:8px}
+.scrollReadout{margin-right:8px;min-width:12ch;text-align:right;letter-spacing:0}
+.stickyStudy .shell{min-height:0}
+.stickyStudy .sPage{height:clamp(350px,51svh,520px)}
+.stickyStudy .editor{max-height:calc(clamp(350px,51svh,520px) + 64px)}
+@media(max-width:700px){
+ .stickyBar .row{width:100%}
+ .scrollReadout{margin:0 auto 0 0;text-align:left;min-width:0}
+ .stickyBar .sub{padding-inline:9px}
+}
+@media(max-width:400px){.scrollReadout{flex-basis:100%}}
