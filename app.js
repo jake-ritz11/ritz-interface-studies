@@ -1,6 +1,6 @@
 import {$,$$,range,binder,read,save,icon,notify,codeBox} from './ui.js'
 import './select.js'
-import {home,studies,spring} from './gallery.js'
+import {home,studies,kineticMark,wireKinetic} from './gallery.js'
 import {projectCard,miniTasks,forgetTasks} from './summit.js'
 import {workspace} from './layout.js'
 import {articles,getCSS} from './articles.js'
@@ -49,13 +49,14 @@ function system(){
  update()
 }
 function about(){
- main.innerHTML=`<section class="intro aboutIntro"><div><h1>Hey, I’m Jake.</h1><p>I’m a software developer who builds interfaces and makes games.</p></div>${spring()}</section>
+ main.innerHTML=`<section class="intro aboutIntro"><div><h1>Hey, I’m Jake.</h1><p>I’m a software developer who builds interfaces and makes games.</p></div>${kineticMark()}</section>
  <article class="about"><h2>Why I built this</h2>
  <p>At work, I build tools people use to build other tools. A lot of the interesting problems show up in the spaces between components. What happens to the list when the editor opens? Where does your draft go when the layout changes?</p>
  <p>I wanted a place to pull those questions out of a big application and make them easy to try. That’s why the same project tracker appears throughout these studies.</p>
  <h2>How it works</h2><p>Summit is a fictional product with sample data. CSS handles the layout, transitions, and keyframes. JavaScript manages the examples, calculates chart values, and saves workspace edits in the browser.</p>
  <p>I took inspiration from <a href="https://emilkowal.ski/ui/train-your-judgement">Emil Kowalski’s interaction comparisons</a> and <a href="https://ishadeed.com/article/css-container-query-guide/">Ahmad Shadeed’s interactive guides</a>.</p>
  <div class="links"><a href="#studies">Browse studies</a><a href="#workspace">Try Summit</a><a href="#system">Explore the system</a></div></article>`
+ wireKinetic(main)
 }
 async function copy(text){
  try{await navigator.clipboard.writeText(text);notify('CSS copied')}catch{prompt('Copy the CSS',text)}

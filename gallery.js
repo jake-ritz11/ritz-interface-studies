@@ -15,17 +15,10 @@ export const studies=[
  ['tips','The second tooltip','Interaction','Find a formatting action in a toolbar. Then find another.'],
  ['pop','Where a menu comes from','Motion','Move a trigger to the edge of a window and compare two ways of opening a menu.']
 ].map(([slug,title,category,description])=>({slug,title,category,description}))
-export function spring(){
- return `<a class="sculpture" href="#motion" aria-label="Explore motion and easing"><svg viewBox="0 0 310 154" fill="none" stroke="currentColor" stroke-width="1.45">${Array.from({length:46},(_,i)=>{
- const t=i/45,x=34+t*242,y=78+Math.sin(t*2*Math.PI-.5)*29
- const angle=-24+Math.sin(t*2*Math.PI-1.7)*34
- return `<ellipse cx="${x}" cy="${y}" rx="${17+Math.cos(t*2*Math.PI)*2}" ry="49" transform="rotate(${angle} ${x} ${y})" style="--i:${i}"/>`
- }).join('')}</svg></a>`
-}
 // Eight equal arms match the small mark in the masthead.
 const arms='M94 -15 V15 H36.213 L77.075 55.861 L55.861 77.075 L15 36.213 V94 H-15 V36.213 L-55.861 77.075 L-77.075 55.861 L-36.213 15 H-94 V-15 H-36.213 L-77.075 -55.861 L-55.861 -77.075 L-15 -36.213 V-94 H15 V-36.213 L55.861 -77.075 L77.075 -55.861 L36.213 -15 Z'
 let paused=false
-function kineticMark(){
+export function kineticMark(){
  const layers=Array.from({length:13},(_,i)=>`
     <g class="slice" style="--i:${i-6}">
      <g transform="rotate(-16) scale(.85 .68)">
@@ -46,6 +39,15 @@ function kineticMark(){
    </svg>
   </button>
  </div>`
+}
+// The pause button under the mark; the paused state carries across pages.
+export function wireKinetic(main){
+ const motionToggle=$('.motionToggle',main)
+ motionToggle.onclick=()=>{
+  paused=!paused
+  motionToggle.parentElement.dataset.paused=String(paused)
+  motionToggle.setAttribute('aria-label',(paused?'Resume':'Pause')+' header animation')
+ }
 }
 export const toolset=['bold','italic','underline','align','link']
 const actions=()=>`<div class="mockMenu"><span>${icon('copy')}Duplicate</span><span>${icon('link')}Copy link</span><span>${icon('bookmark')}Save for later</span></div>`
@@ -100,12 +102,7 @@ export function home(main){
  <div class="coverbar"><div class="filters" role="group" aria-label="Filter studies">${['All studies','Layout','Motion','Interaction','Data'].map(x=>`<button>${x}</button>`).join('')}</div>
  <div class="views">${['grid','list'].map(k=>`<button class="icon" data-view="${k}" aria-label="${k} view">${icon(k,17)}</button>`).join('')}</div></div>
  <div class="gallery" aria-live="polite"></div>`
- const motionToggle=$('.motionToggle',main)
- motionToggle.onclick=()=>{
-  paused=!paused
-  motionToggle.parentElement.dataset.paused=String(paused)
-  motionToggle.setAttribute('aria-label',(paused?'Resume':'Pause')+' header animation')
- }
+ wireKinetic(main)
  function draw(){
  $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===selected))
  $$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))

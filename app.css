@@ -50,8 +50,8 @@ nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}
 .sitefoot{border-top:1px solid var(--line);font-size:14px;color:var(--sub);padding:24px 0 38px;margin-top:80px}
 .intro{padding:58px 0 52px}
 .intro p,.lead{font-size:clamp(18px,1.47vw,21px);letter-spacing:-.026em;line-height:1.5;max-width:555px;margin-top:18px}
-.kinetic,.sculpture{width:30%;margin-right:3%;color:var(--hot);display:block}
-.kinetic>a,.sculpture svg,.kinetic>a svg{display:block;width:100%;overflow:visible}
+.kinetic{width:30%;margin-right:3%;color:var(--hot);display:block}
+.kinetic>a,.kinetic>a svg{display:block;width:100%;overflow:visible}
 .kinetic{position:relative;flex-shrink:0}
 .slice{
  --x:calc(9.5px * var(--i));
@@ -132,7 +132,7 @@ nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}
  nav{font-size:14px;gap:14px}#theme:before{display:none}
  .intro{position:relative;padding:43px 0 33px}.intro p{margin-top:13px}
  .intro h1{font-size:clamp(34px,8vw,46px)}
- .kinetic,.sculpture{width:22%;position:absolute;top:42px;right:0;margin:0}
+ .kinetic{width:22%;position:absolute;top:42px;right:0;margin:0}
  .kinetic{top:calc(43px + clamp(18px,4.24vw,24.4px));translate:0 -50%}
  .intro p,.lead{font-size:17px;max-width:100%}
  .filters{gap:3px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
@@ -146,7 +146,7 @@ nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}
 @media(max-width:480px){
  .site{flex-wrap:wrap;justify-content:space-between;height:auto;padding:14px 0 12px}
  nav{order:2;width:100%;justify-content:space-between;margin-top:4px;font-size:15px}
- .intro{padding:32px 0 28px}.kinetic,.sculpture{top:35px;width:21%}
+ .intro{padding:32px 0 28px}.kinetic{top:35px;width:21%}
  .kinetic{top:calc(32px + 4.32vw)}
  .intro h1{font-size:8.15vw}.filters button{padding:6px 9px}
 }
@@ -264,7 +264,6 @@ nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}
 .mockMenu{display:grid;gap:12px;font-size:14px;width:var(--menu-width);padding:16px}
 .mockMenu span{display:flex;align-items:center;gap:10px}
 @media(hover:hover){
- .sculpture:hover ellipse{animation:ripple .7s var(--ease) calc(10ms * var(--i))}
  .entry:is(:hover,:focus-visible) .orangePoint{offset-distance:92%}
  .entry:is(:hover,:focus-visible) .cardArt:before{inset:0}
  .entry:is(:hover,:focus-visible) .cardArt :is(.project,.landscape){--preview-edge:0px}
@@ -287,7 +286,6 @@ nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}
  .entry:is(:hover,:focus-visible) .tipsArt i{left:87px;width:88px}
  .entry:is(:hover,:focus-visible) .popArt b{transform:translateX(calc(var(--trigger-width) - var(--menu-width)))}
 }
-@keyframes ripple{50%{translate:0 -10px}}
 /* Size compact previews at layout time so text paints at the target resolution. */
 @container (width < 480px){
  .cover>.art:not(.motionArt){zoom:tan(atan2(100cqw,480px))}
