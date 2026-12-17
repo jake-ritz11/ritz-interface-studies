@@ -37,7 +37,7 @@ main{min-height:70vh;outline:none}
 .line,.row,.pills,.choices,.labbar{flex-wrap:wrap}
 .line,.sitefoot,.intro,.coverbar,.caption,.labbar,.itemhead{justify-content:space-between;gap:12px}
 .site{height:84px;border-bottom:1px solid var(--line);gap:28px}
-.mark{font-size:28px;font-weight:750;letter-spacing:-.075em;gap:7px;line-height:1}
+.mark{font-size:28px;font-weight:750;letter-spacing:-.075em;gap:7px;line-height:1;color:var(--hot)}
 nav{margin-left:auto;gap:30px;font-size:15px;font-weight:500}
 nav a{color:var(--sub)}
 nav a[aria-current=page]{color:var(--ink);text-shadow:.25px 0}

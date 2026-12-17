@@ -102,7 +102,7 @@ function route(){
  cleanup?.();cleanup=null
  const page=s||!['system','workspace','about'].includes(slug)?'studies':slug
  $$('nav a').forEach(a=>{if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- document.title=(s?.title||{studies:'Interface studies',workspace:'Summit workspace',system:'Design system',about:'About Jake'}[page])+' · @ritz'
+ document.title=(s?.title||{studies:'Interface studies',workspace:'Summit workspace',system:'Design system',about:'About Jake'}[page])+' · ritz'
  if(s)study(s)
  else if(page==='system')system()
  else if(page==='about')about()
